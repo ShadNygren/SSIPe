@@ -22,3 +22,50 @@ Due to size restriction, the psibalst and makeblastad program are uploaded as zi
 # Reference
 
 Huang X, Zheng W, Pearce R, Zhang Y. SSIPe: accurately estimating protein-protein binding affinity change upon mutations using evolutionary profiles in combination with an optimized physical energy function. Bioinformatics (2020) 36:2429-2437.
+
+---
+
+# Modernized Fork (main branch)
+
+This fork is maintained by Shad Nygren, Virtual Hipster Corporation. The `master` branch tracks the [upstream repository](https://github.com/tommyhuangthu/SSIPe) by Xiaoqiang Huang et al. The `main` branch contains modernization updates described below.
+
+## Branch Strategy
+
+- **`master`** — Tracks the original upstream repository. No modifications. Can pull upstream changes directly.
+- **`main`** — Modernized version with Python 3 support, extracted BLAST binaries, and an enhanced wrapper script. This is the default branch.
+
+## Changes in `main` branch
+
+### Python 3 Migration
+All 12 Python scripts have been ported from Python 2 to Python 3:
+- Updated shebangs from `python` to `python3`
+- Replaced deprecated `'rU'` file mode with `'r'` (removed in Python 3.11)
+- Converted `print` statements to `print()` function calls
+- Converted `print >>sys.stderr` to `print(..., file=sys.stderr)`
+- Fixed octal literal `0111` to `0o111`
+- Fixed relative import in `jobsubmit.py` (`from .configure import`)
+- Added `.decode()` for subprocess stdout (bytes in Python 3)
+- Used raw strings for regex patterns to avoid `SyntaxWarning` in Python 3.12+
+
+### BLAST Binaries Extracted
+The `psiblast` and `makeblastdb` binaries (NCBI BLAST 2.7.1+) have been extracted from their zip archives and are ready to use without manual unzipping. Both are 64-bit ELF executables under 100 MB.
+
+### Enhanced Wrapper Script (`run_SSIPe_v2.pl`)
+A new wrapper script that extends the original `run_SSIPe.pl` with:
+- **`-split A,B`** parameter — Specifies which chains define the protein-protein interface for iAlign structural alignment, while keeping the full multi-chain PDB for EvoEF energy calculations.
+- **`-isscore 0.3`** parameter — Controls the IS-score cutoff for interface similarity (default: 0.5).
+- **Short path workaround** — Automatically copies the SSIPe installation to `/tmp/sp/` to work around a path length limitation in the 32-bit IS-align binary (crashes when absolute paths exceed ~80 characters).
+
+### Housekeeping
+- Added `.gitignore` (excludes `__pycache__/`, `*.pyc`, NIL/STRING databases, editor artifacts)
+- Removed tracked `.pyc` bytecode files
+
+## Known Limitations
+
+- **IS-align is a 32-bit binary** — Requires `libc6-i386`, `lib32stdc++6`, `lib32gcc-s1` on 64-bit Linux systems. Crashes if file paths exceed ~80 characters (use `run_SSIPe_v2.pl` or short paths as a workaround).
+- **NIL and STRING databases** are too large for Git — Download from https://zhanggroup.org/SSIPe/download/ or https://zenodo.org/records/17364388 and place in `bin/ssip/NIL/` and `bin/ssip/STRING/`.
+- **BLAST version** — Ships with NCBI BLAST 2.7.1+ (2018). Compatible with current STRING/NIL database formats.
+
+## Modernized By
+
+Shad Nygren, Virtual Hipster Corporation (2026)
