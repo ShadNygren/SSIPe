@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+
+# Databases (too large for git, volume-mounted at runtime)
+bin/ssip/NIL/
+bin/ssip/STRING/
+
+# Working files
+/work/
+*.log
+
+# Editor
+*.swp
+*.swo
+*~
+.~lock.*
+
+# OS
+.DS_Store
+Thumbs.db
