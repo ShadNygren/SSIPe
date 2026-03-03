@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 docstring='''
 reindex_complex.py mutList.txt complex.pdb reindex.txt reindex.pdb
     Reindex residue number in BindProf format mutation file "mutList.txt"
@@ -48,12 +48,12 @@ def reindex_complex(mutList_in,pdb_in,mutList_out,pdb_out):
     io.save(pdb_out,NonHetSelect())
 
     #### reindex mutation file ####
-    fp=open(mutList_in,'rU')
+    fp=open(mutList_in,'r')
     mutation_list=[l.strip() for l in \
         fp.read().replace(';','').splitlines() if l.strip()]
     fp.close()
 
-    mutation_pattern=re.compile("^(\w)(\w)(\d+)(\w)")
+    mutation_pattern=re.compile(r"^(\w)(\w)(\d+)(\w)")
     mutation_txt=''
     for mutation_set in mutation_list:
         for mutation in mutation_set.split(','):
@@ -67,7 +67,7 @@ def reindex_complex(mutList_in,pdb_in,mutList_out,pdb_out):
     
 if __name__=="__main__":
     if len(sys.argv)<5:
-        print >>sys.stderr,docstring
+        print(docstring, file=sys.stderr)
         exit()
 
     reindex_complex(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4])

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 docstring='''
 get_final_score.py data_dir
     main script to perform SSIPe prediction
@@ -140,7 +140,7 @@ $RESULTS<br>
     sequence_list=[]
     fasta_file=os.path.join(data_dir,"seq.fasta")
     if os.path.isfile(fasta_file):
-        fp=open(fasta_file,'rU')
+        fp=open(fasta_file,'r')
         txt=fp.read()
         fp.close()
         for block in txt.split('>'):
@@ -166,7 +166,7 @@ $RESULTS<br>
             mutation_residue_list.append(chain+resi)
 
     #### read structure_align.out ####
-    fp=open(os.path.join(data_dir,"structure_align.out"),'rU')
+    fp=open(os.path.join(data_dir,"structure_align.out"),'r')
     txt=fp.read().replace('query','target')
     fp.close()
     align_txt=''
@@ -202,7 +202,7 @@ $RESULTS<br>
         align_txt+=line+'<br>'
     '''
     #### read sequence_align.out ####
-    fp=open(os.path.join(data_dir,"sequence_align.out"),'rU')
+    fp=open(os.path.join(data_dir,"sequence_align.out"),'r')
     txt=fp.read().replace('query ','target')
     fp.close()
     align_txt2=''
@@ -264,11 +264,11 @@ def get_final_score2(data_dir):
     result_file=os.path.join(data_dir,"result.txt")
 
     if os.path.isfile(isscore_file):
-        fp=open(isscore_file,'rU')
+        fp=open(isscore_file,'r')
         isscore=fp.read().strip()
         fp.close()
     if os.path.isfile(force_field_file):
-        fp=open(force_field_file,'rU')
+        fp=open(force_field_file,'r')
         force_field=fp.read().strip()
         fp.close()
 
@@ -301,11 +301,11 @@ def get_final_score2(data_dir):
         shutil.copy(align_tmp1,align_file1)
 
     #### fix insertion code in align.out ####
-    fp=open(align_tmp1,'rU')
+    fp=open(align_tmp1,'r')
     lines=fp.read().splitlines()
     fp.close()
     txt=''
-    insert_code_pattern=re.compile("\d+[A-Za-z]")
+    insert_code_pattern=re.compile(r"\d+[A-Za-z]")
     for line in lines:
         if not line.startswith("residue_") or not insert_code_pattern.search(line):
             txt+=line+'\n'
@@ -350,10 +350,10 @@ def get_final_score2(data_dir):
     
     #### get final score ####
     sys.stdout.write("step 4: get_final_score\n")
-    fp=open(mutlist_file,'rU')
+    fp=open(mutlist_file,'r')
     mutation_list=fp.read().strip().splitlines()
     fp.close()
-    fp=open(ssipscore_tmp,'rU')
+    fp=open(ssipscore_tmp,'r')
     ssipscore_list=[float(l) for l in fp.read().splitlines()]
     fp.close()
     finalscore_list=ssipscore_list

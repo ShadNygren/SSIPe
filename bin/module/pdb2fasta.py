@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # 2016-04-27 Chengxin Zhang
 docstring='''
 pdb2fasta.py pdb.pdb > seq.fasta
@@ -95,9 +95,9 @@ def pdb2seq(infile="pdb.pdb", PERMISSIVE="MSE", outfmt="PDB",allowX=True):
     if infile.endswith(".tar.gz"): # best effort/minimum PDB bundle
         return pdbbundle2seq(infile,PERMISSIVE,outfmt,allowX)
     elif infile.endswith(".gz"):
-        fp=gzip.open(infile,'rU')
+        fp=gzip.open(infile,'r')
     else:
-        fp=open(infile,'rU')
+        fp=open(infile,'r')
     txt=fp.read()
     fp.close()
     return pdbtxt2seq(txt,infile,PERMISSIVE,outfmt,allowX)

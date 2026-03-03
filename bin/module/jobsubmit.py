@@ -1,8 +1,8 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 docstring='''module to submit and query jobs using PBS job scheduling system
 '''
 import sys,os
-from configure import sbatch,qstat,jobID_prefix
+from .configure import sbatch,qstat,jobID_prefix
 import subprocess
 from string import Template
 import time
@@ -44,16 +44,16 @@ def submit_job(jobname,cmd):
         CMD=cmd,
     )))
     fp.close()
-    os.chmod(jobname, os.stat(jobname).st_mode|0111)
+    os.chmod(jobname, os.stat(jobname).st_mode|0o111)
     p=subprocess.Popen(sbatch+' '+jobname,shell=True,stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     stdout,stderr=p.communicate()
-    if stdout.strip():
+    if stdout.decode().strip():
         #sys.stdout.write(jobname+" submitted\n")
         print(jobname+" submitted")
     else:
         print("something wrong with sbatch, sleep 10s")
         time.sleep(10) # something wrong with sbatch
-    return stdout.strip() # return sbatch job ID
+    return stdout.decode().strip() # return sbatch job ID
 
 
 def showq():
@@ -61,7 +61,7 @@ def showq():
     #cmd="qstat -r|grep zhanglabs|grep SSIPE"
     p=subprocess.Popen(qstat,shell=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     stdout,stderr=p.communicate()
-    return stdout
+    return stdout.decode()
 
 if __name__=="__main__":
     sys.stderr.write(docstring)

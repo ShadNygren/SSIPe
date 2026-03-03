@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 '''crontab script to transfer finished BindProfX jobs to web portal'''
 import os,sys
 import datetime
@@ -14,8 +14,8 @@ def get_pending_list():
   fp=open(pending_txt)
   pending_list=[line.split()[0] for line in fp.read().splitlines() if line.strip()]
   fp.close()
-  print "pending jobs:"
-  print '\n'.join(pending_list)
+  print("pending jobs:")
+  print('\n'.join(pending_list))
   return pending_list
 
 def get_finish_list(pending_list):
@@ -24,7 +24,7 @@ def get_finish_list(pending_list):
   for jobID in pending_list:
     data_dir=os.path.join(output_dir,jobID)
     force_field_file=os.path.join(data_dir,"force_field")
-    fp=open(force_field_file,'rU')
+    fp=open(force_field_file,'r')
     force_field=fp.read().strip()
     fp.close()
     if force_field=="SSIPE" or force_field=="SSIP":
@@ -35,8 +35,8 @@ def get_finish_list(pending_list):
       if len(output_list3)==len([f for f in output_list3 if \
       os.path.isfile(os.path.join(output_dir,jobID,f))]):
         finish_list.append(jobID) # some output is not generated
-  print "finished jobs:"
-  print '\n'.join(finish_list)
+  print("finished jobs:")
+  print('\n'.join(finish_list))
   return finish_list
 
 def scp_data_folder_to_frontend_server(finish_list):

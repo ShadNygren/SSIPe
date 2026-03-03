@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 docstring='''
 get_final_score.py data_dir
     main script to perform SSIPe prediction
@@ -135,7 +135,7 @@ $RESULTS<br>
     sequence_list=[]
     fasta_file=os.path.join(data_dir,"seq.fasta")
     if os.path.isfile(fasta_file):
-        fp=open(fasta_file,'rU')
+        fp=open(fasta_file,'r')
         txt=fp.read()
         fp.close()
         for block in txt.split('>'):
@@ -211,11 +211,11 @@ def get_final_score3(data_dir):
     result_file=os.path.join(data_dir,"result.txt")
 
     if os.path.isfile(isscore_file):
-        fp=open(isscore_file,'rU')
+        fp=open(isscore_file,'r')
         isscore=fp.read().strip()
         fp.close()
     if os.path.isfile(force_field_file):
-        fp=open(force_field_file,'rU')
+        fp=open(force_field_file,'r')
         force_field=fp.read().strip()
         fp.close()
 
@@ -247,10 +247,10 @@ def get_final_score3(data_dir):
 
     #### get final score ####
     sys.stdout.write("step 5: get_final_score\n")
-    fp=open(mutlist_file,'rU')
+    fp=open(mutlist_file,'r')
     mutation_list=fp.read().strip().splitlines()
     fp.close()
-    fp=open(evoefscore_tmp,'rU')
+    fp=open(evoefscore_tmp,'r')
     evoefscore_list=[float(f) for f in fp.read().splitlines()]
     fp.close()
     finalscore_list=evoefscore_list

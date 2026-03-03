@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # 2016-03-28 Chengxin Zhang
 docstring='''
 fixMSE.py infile.pdb outfile.pdb
@@ -64,7 +64,7 @@ def fixMSE(infile="pdb.pdb",aa3to1=code_MSE,clean=False):
     return the fixed text
     clean - whether only preserve "ATOM" for 20 standard amino acid and "TER".
     '''
-    fp=open(infile,'rU')
+    fp=open(infile,'r')
     txt=fp.read()
     fp.close()
     fix_txt=fixMSE_txt(txt=txt,aa3to1=aa3to1,clean=clean)
@@ -113,7 +113,7 @@ if __name__=="__main__":
             argv.append(arg)
 
     if len(argv)<2:
-        print >>sys.stderr,docstring
+        print(docstring, file=sys.stderr)
         exit()
 
     fix_txt=fixMSE(argv[0],clean=clean)

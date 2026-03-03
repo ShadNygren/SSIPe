@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 '''crontab script to submit SSIPe jobs by qsub'''
 import os,sys
 import re
@@ -35,21 +35,21 @@ def get_pending_list():
   pending_list=[line.split()[0] for line in fp.read().splitlines() if line.strip()]
   fp.close()
   #for debug
-  print "pending jobs:"
-  print '\n'.join(pending_list)
+  print("pending jobs:")
+  print('\n'.join(pending_list))
   return pending_list
 
 def get_unsubmitted_list(pending_list,showq_txt):
   '''get a list of pending jobs that are neither submitted nor finished'''
   unsubmitted_list=[]
   for jobID in pending_list:
-    if re.findall(r"\s+"+jobID+"\s+",showq_txt):
+    if re.findall(r"\s+"+jobID+r"\s+",showq_txt):
     #if re.search(jobID,showq_txt):
       #print("job %s found in running list, continue"%jobID)
       continue # submitted
     data_dir=os.path.join(output_dir,jobID)
     force_field_file=os.path.join(data_dir,"force_field")
-    fp=open(force_field_file,'rU')
+    fp=open(force_field_file,'r')
     force_field=fp.read().strip()
     fp.close()
     if force_field=="SSIPE" or force_field=="SSIP":
@@ -62,8 +62,8 @@ def get_unsubmitted_list(pending_list,showq_txt):
         if not os.path.isfile(os.path.join(output_dir,jobID,item)):
           unsubmitted_list.append(jobID)
           break # some output is not generated
-  print "unsubmitted jobs:"
-  print '\n'.join(unsubmitted_list)
+  print("unsubmitted jobs:")
+  print('\n'.join(unsubmitted_list))
   return unsubmitted_list
 
 def scp_data_folder_from_frontend_server(pending_list):
@@ -71,8 +71,8 @@ def scp_data_folder_from_frontend_server(pending_list):
   tranfered_list=os.listdir(output_dir)
   untransfered_list=list(set(pending_list)-set(tranfered_list))
   #for debug
-  print "untransfered list:"
-  print '\n'.join(untransfered_list)
+  print("untransfered list:")
+  print('\n'.join(untransfered_list))
   if not untransfered_list:
     return []
 
@@ -87,7 +87,7 @@ def submit_pending_list(pending_list):
   for jobID in pending_list:
     data_dir=os.path.join(output_dir,jobID)
     force_field_file=os.path.join(data_dir,"force_field")
-    fp=open(force_field_file,'rU')
+    fp=open(force_field_file,'r')
     force_field=fp.read().strip()
     fp.close()
     if force_field=="SSIPE":

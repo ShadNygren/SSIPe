@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 docstring='''
 extint.py complex.pdb
     list all interface residues within 4.5 A between chain A and chain B
@@ -9,7 +9,7 @@ import subprocess
 
 extint_exe=os.path.join(os.path.abspath(os.path.dirname(__file__)),"extint")
 dist_cutoff=4.5
-interface_residue_pattern=re.compile("\n\s+(\w\s+\d+)\s+\w{3}\s+\w+\s+(\w\s+\d+)\s+\w{3}\s+\w+\s+[.\d]+")
+interface_residue_pattern=re.compile(r"\n\s+(\w\s+\d+)\s+\w{3}\s+\w+\s+(\w\s+\d+)\s+\w{3}\s+\w+\s+[.\d]+")
 
 def get_interface_residue_list(PDBtxt,chain_list=["A","B"]):
     '''get a list of interface residues'''
@@ -19,7 +19,7 @@ def get_interface_residue_list(PDBtxt,chain_list=["A","B"]):
         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     stdout,stderr=p.communicate(input=PDBtxt)
     interface_list=[]
-    for residue_A,residue_B in set(interface_residue_pattern.findall(stdout)):
+    for residue_A,residue_B in set(interface_residue_pattern.findall(stdout.decode())):
         interface_list.append(residue_A.replace(' ',''))
         interface_list.append(residue_B.replace(' ',''))
     interface_list=sorted(set(interface_list))
@@ -30,7 +30,7 @@ if __name__=="__main__":
         sys.stderr.write(docstring)
         exit()
 
-    fp=open(sys.argv[1],'rU')
+    fp=open(sys.argv[1],'r')
     PDBtxt=fp.read()
     fp.close()
     interface_list=get_interface_residue_list(PDBtxt)
